@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Navegador de Eventos RPG — Gerencie eventos de RPG naval e aventura">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.svg" type="image/svg+xml">
+  <title>Navegador de Eventos RPG</title>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <h1 class="app-header__title">
+        Navegador de Eventos
+        <span class="app-header__subtitle">RPG</span>
+      </h1>
+    </header>
+
+    <nav class="app-nav" id="app-nav">
+      <a href="#/eventos" class="app-nav__link" data-route="eventos">
+        ⚓ Eventos
+      </a>
+      <a href="#/configuracoes" class="app-nav__link" data-route="configuracoes">
+        ⚙️ Configurações
+      </a>
+    </nav>
+
+    <main class="app-main" id="app-main">
+      <div class="app-loading" id="app-loading">
+        <div class="app-loading__spinner"></div>
+        <p>Preparando a embarcação...</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="modal-container"></div>
+</body>
+</html>

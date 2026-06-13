@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#0d1117"/>
+  <circle cx="256" cy="210" r="100" fill="none" stroke="#d4a843" stroke-width="5"/>
+  <path d="M256 130 L256 290 M176 210 L336 210" stroke="#d4a843" stroke-width="4"/>
+  <path d="M206 160 L306 260 M306 160 L206 260" stroke="#d4a843" stroke-width="2.5" opacity="0.5"/>
+  <text x="256" y="400" text-anchor="middle" font-family="Georgia,serif" font-size="48" fill="#d4a843" font-weight="bold">NdE</text>
+</svg>

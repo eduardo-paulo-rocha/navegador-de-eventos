@@ -20,14 +20,14 @@
 
 **Purpose**: Project initialization, dependencies, app shell and design system
 
-- [ ] T001 Create project directory structure per plan.md (css/, js/data/, js/ui/views/, js/ui/components/, js/lib/, assets/icons/, assets/fonts/)
-- [ ] T002 Download and vendor Dexie.js 4.x as ES module in js/lib/dexie.min.mjs
-- [ ] T003 [P] Create CSS design tokens (dark nautical/RPG theme with gold accents) in css/variables.css
-- [ ] T004 [P] Create minimal CSS reset in css/reset.css
-- [ ] T005 [P] Create app shell layout (header, main content area, navigation) in css/layout.css
-- [ ] T006 Create index.html with app shell markup, CSS imports, and ES module script entry point in index.html
-- [ ] T007 [P] Download and self-host font files (Inter + Pirata One) in assets/fonts/ with @font-face declarations in css/variables.css
-- [ ] T008 [P] Create PWA icons (192x192 and 512x512) in assets/icons/
+- [X] T001 Create project directory structure per plan.md (css/, js/data/, js/ui/views/, js/ui/components/, js/lib/, assets/icons/, assets/fonts/)
+- [X] T002 Download and vendor Dexie.js 4.x as ES module in js/lib/dexie.min.mjs
+- [X] T003 [P] Create CSS design tokens (dark nautical/RPG theme with gold accents) in css/variables.css
+- [X] T004 [P] Create minimal CSS reset in css/reset.css
+- [X] T005 [P] Create app shell layout (header, main content area, navigation) in css/layout.css
+- [X] T006 Create index.html with app shell markup, CSS imports, and ES module script entry point in index.html
+- [X] T007 [P] Download and self-host font files (Inter + Pirata One) in assets/fonts/ with @font-face declarations in css/variables.css
+- [X] T008 [P] Create PWA icons (192x192 and 512x512) in assets/icons/
 
 ---
 
@@ -37,16 +37,16 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Implement Dexie database instance and schema definition (eventos table with indexes: ++id, grau, tipo, categoria, ativo, nome) in js/data/db.js
-- [ ] T010 Implement event validator with all validation rules from data-model.md in js/data/event-validator.js
-- [ ] T011 [P] Implement RFC 4180 CSV parser (~30 LOC, handles quoted fields and UTF-8) in js/data/csv-parser.js
-- [ ] T012 Implement seed logic (fetch CSV, parse, strip .md artifact suffixes from descricao via regex, add ativo:true, bulkAdd with idempotency check) in js/data/seed.js
-- [ ] T013 Implement EventStore data access layer (init, queryEvents, getById, create, update, setAtivo, remove, getCategories) per contracts/modules.md in js/data/event-store.js
-- [ ] T014 Implement hash-based SPA router with route definitions (#/, #/eventos, #/eventos/novo, #/eventos/:id, #/eventos/:id/editar, #/configuracoes) in js/ui/router.js
-- [ ] T015 [P] Implement toast notification component (success, error, info states with auto-dismiss) in js/ui/components/toast.js
-- [ ] T016 [P] Implement confirmation modal component (title, message, confirm/cancel actions) in js/ui/components/modal.js
-- [ ] T017 [P] Create component styles (cards, forms, buttons, modals, toasts, filters) in css/components.css
-- [ ] T018 Implement app entry point (service worker registration, EventStore init with seed, router initialization) in js/app.js
+- [X] T009 Implement Dexie database instance and schema definition (eventos table with indexes: ++id, grau, tipo, categoria, ativo, nome) in js/data/db.js
+- [X] T010 Implement event validator with all validation rules from data-model.md in js/data/event-validator.js
+- [X] T011 [P] Implement RFC 4180 CSV parser (~30 LOC, handles quoted fields and UTF-8) in js/data/csv-parser.js
+- [X] T012 Implement seed logic (fetch CSV, parse, strip .md artifact suffixes from descricao via regex, add ativo:true, bulkAdd with idempotency check) in js/data/seed.js
+- [X] T013 Implement EventStore data access layer (init, queryEvents, getById, create, update, setAtivo, remove, getCategories) per contracts/modules.md in js/data/event-store.js
+- [X] T014 Implement hash-based SPA router with route definitions (#/, #/eventos, #/eventos/novo, #/eventos/:id, #/eventos/:id/editar, #/configuracoes) in js/ui/router.js
+- [X] T015 [P] Implement toast notification component (success, error, info states with auto-dismiss) in js/ui/components/toast.js
+- [X] T016 [P] Implement confirmation modal component (title, message, confirm/cancel actions) in js/ui/components/modal.js
+- [X] T017 [P] Create component styles (cards, forms, buttons, modals, toasts, filters) in css/components.css
+- [X] T018 Implement app entry point (service worker registration, EventStore init with seed, router initialization) in js/app.js
 
 **Checkpoint**: Database initialized with seed data, router functional, all shared components ready
 
@@ -60,10 +60,10 @@
 
 ### Implementation for User Story 1
 
-- [ ] T019 [US1] Implement event-card component (renders single event row with Grau, Tipo, Nome, Categoria, truncated Descrição, action buttons) in js/ui/components/event-card.js
-- [ ] T020 [US1] Implement filter-panel component (Grau range slider/inputs min-max, Tipo radio buttons, Categoria multi-select checkboxes, text search input, active/inactive toggle) in js/ui/components/filter-panel.js
-- [ ] T021 [US1] Implement event-list view (renders filter-panel + scrollable list of event-cards, calls EventStore.queryEvents with combined filters, shows result count and empty state message) in js/ui/views/event-list.js
-- [ ] T022 [US1] Wire event-list view as default route (#/ and #/eventos) in js/ui/router.js
+- [X] T019 [US1] Implement event-card component (renders single event row with Grau, Tipo, Nome, Categoria, truncated Descrição, action buttons) in js/ui/components/event-card.js
+- [X] T020 [US1] Implement filter-panel component (Grau range slider/inputs min-max, Tipo radio buttons, Categoria multi-select checkboxes, text search input, active/inactive toggle) in js/ui/components/filter-panel.js
+- [X] T021 [US1] Implement event-list view (renders filter-panel + scrollable list of event-cards, calls EventStore.queryEvents with combined filters, shows result count and empty state message) in js/ui/views/event-list.js
+- [X] T022 [US1] Wire event-list view as default route (#/ and #/eventos) in js/ui/router.js
 
 **Checkpoint**: App opens showing 133 events with working filters (Grau range, Tipo, Categoria multi-select, text search, combined AND logic)
 
@@ -77,7 +77,7 @@
 
 ### Implementation for User Story 6
 
-- [ ] T023 [US6] Verify seed integration end-to-end: confirm csv-parser handles all 133 rows correctly (quoted fields with commas, UTF-8 accents), artifact suffixes stripped, ativo:true set, idempotency works on reload — adjust js/data/seed.js and js/data/csv-parser.js as needed
+- [X] T023 [US6] Verify seed integration end-to-end: confirm csv-parser handles all 133 rows correctly (quoted fields with commas, UTF-8 accents), artifact suffixes stripped, ativo:true set, idempotency works on reload — adjust js/data/seed.js and js/data/csv-parser.js as needed
 
 **Checkpoint**: First launch shows 133 clean events; reloads do not duplicate data
 
@@ -91,10 +91,10 @@
 
 ### Implementation for User Story 8
 
-- [ ] T024 [US8] Implement exportData function (JSON.stringify all eventos with version and timestamp metadata) in js/data/event-store.js
-- [ ] T025 [US8] Implement importData function (parse JSON, validate schema version, bulkPut upsert by id, return added/updated counts) in js/data/event-store.js
-- [ ] T026 [US8] Implement settings view with export button (Blob download as .json file) and import section (file input + upload + result toast) in js/ui/views/settings.js
-- [ ] T027 [US8] Wire settings view to #/configuracoes route and add navigation link in js/ui/router.js
+- [X] T024 [US8] Implement exportData function (JSON.stringify all eventos with version and timestamp metadata) in js/data/event-store.js
+- [X] T025 [US8] Implement importData function (parse JSON, validate schema version, bulkPut upsert by id, return added/updated counts) in js/data/event-store.js
+- [X] T026 [US8] Implement settings view with export button (Blob download as .json file) and import section (file input + upload + result toast) in js/ui/views/settings.js
+- [X] T027 [US8] Wire settings view to #/configuracoes route and add navigation link in js/ui/router.js
 
 **Checkpoint**: Data persists across sessions; export produces valid JSON; import restores data in another browser
 
@@ -108,8 +108,8 @@
 
 ### Implementation for User Story 2
 
-- [ ] T028 [US2] Implement event-form view in create mode (form with Grau number input 1–12, Tipo select, Nome text input, Categoria creatable select populated from EventStore.getCategories, Descrição textarea, save/cancel buttons, validation error display) in js/ui/views/event-form.js
-- [ ] T029 [US2] Wire create form to #/eventos/novo route and add "Novo Evento" button to event-list view header in js/ui/router.js and js/ui/views/event-list.js
+- [X] T028 [US2] Implement event-form view in create mode (form with Grau number input 1–12, Tipo select, Nome text input, Categoria creatable select populated from EventStore.getCategories, Descrição textarea, save/cancel buttons, validation error display) in js/ui/views/event-form.js
+- [X] T029 [US2] Wire create form to #/eventos/novo route and add "Novo Evento" button to event-list view header in js/ui/router.js and js/ui/views/event-list.js
 
 **Checkpoint**: Users can create new events with full validation; new events appear immediately in list
 
@@ -123,9 +123,9 @@
 
 ### Implementation for User Story 3
 
-- [ ] T030 [US3] Extend event-form view to support edit mode (load event by id via EventStore.getById, pre-populate all fields, call EventStore.update on save) in js/ui/views/event-form.js
-- [ ] T031 [US3] Implement event-detail view (full read-only display of all fields with edit and back buttons) in js/ui/views/event-detail.js
-- [ ] T032 [US3] Wire detail view to #/eventos/:id and edit form to #/eventos/:id/editar routes, add row click → detail navigation in event-card in js/ui/router.js and js/ui/components/event-card.js
+- [X] T030 [US3] Extend event-form view to support edit mode (load event by id via EventStore.getById, pre-populate all fields, call EventStore.update on save) in js/ui/views/event-form.js
+- [X] T031 [US3] Implement event-detail view (full read-only display of all fields with edit and back buttons) in js/ui/views/event-detail.js
+- [X] T032 [US3] Wire detail view to #/eventos/:id and edit form to #/eventos/:id/editar routes, add row click → detail navigation in event-card in js/ui/router.js and js/ui/components/event-card.js
 
 **Checkpoint**: Users can view full event details and edit any field with persistence
 
@@ -139,9 +139,9 @@
 
 ### Implementation for User Story 4
 
-- [ ] T033 [US4] Add ativar/inativar toggle button to event-card and event-detail views (calls EventStore.setAtivo, refreshes list) in js/ui/components/event-card.js and js/ui/views/event-detail.js
-- [ ] T034 [US4] Add active/inactive visual distinction (opacity, badge, strikethrough) to event-card for inactive events in css/components.css and js/ui/components/event-card.js
-- [ ] T035 [US4] Verify filter-panel "show inactive" toggle integrates with EventStore.queryEvents ativo filter in js/ui/components/filter-panel.js
+- [X] T033 [US4] Add ativar/inativar toggle button to event-card and event-detail views (calls EventStore.setAtivo, refreshes list) in js/ui/components/event-card.js and js/ui/views/event-detail.js
+- [X] T034 [US4] Add active/inactive visual distinction (opacity, badge, strikethrough) to event-card for inactive events in css/components.css and js/ui/components/event-card.js
+- [X] T035 [US4] Verify filter-panel "show inactive" toggle integrates with EventStore.queryEvents ativo filter in js/ui/components/filter-panel.js
 
 **Checkpoint**: Events can be toggled active/inactive; inactive events are hidden by default but visible via filter
 
@@ -155,7 +155,7 @@
 
 ### Implementation for User Story 5
 
-- [ ] T036 [US5] Add delete button to event-card and event-detail views (shows confirmation modal, calls EventStore.remove on confirm, shows success toast, refreshes list) in js/ui/components/event-card.js and js/ui/views/event-detail.js
+- [X] T036 [US5] Add delete button to event-card and event-detail views (shows confirmation modal, calls EventStore.remove on confirm, shows success toast, refreshes list) in js/ui/components/event-card.js and js/ui/views/event-detail.js
 
 **Checkpoint**: Events can be permanently deleted with confirmation; no recovery possible
 
@@ -169,10 +169,10 @@
 
 ### Implementation for User Story 7
 
-- [ ] T037 [US7] Create PWA manifest with app name, theme color, icons, start_url, display:standalone in manifest.json
-- [ ] T038 [US7] Implement service worker with Workbox precache strategy (cache all HTML, CSS, JS, fonts, CSV, icons) in sw.js
-- [ ] T039 [US7] Create workbox-config.js with glob patterns for all static assets and generate precache manifest
-- [ ] T040 [US7] Add manifest link and meta tags (theme-color, apple-touch-icon, viewport) to index.html
+- [X] T037 [US7] Create PWA manifest with app name, theme color, icons, start_url, display:standalone in manifest.json
+- [X] T038 [US7] Implement service worker with Workbox precache strategy (cache all HTML, CSS, JS, fonts, CSV, icons) in sw.js
+- [X] T039 [US7] Create workbox-config.js with glob patterns for all static assets and generate precache manifest
+- [X] T040 [US7] Add manifest link and meta tags (theme-color, apple-touch-icon, viewport) to index.html
 
 **Checkpoint**: App installs as PWA, works fully offline, all cached assets load from service worker
 
@@ -182,11 +182,11 @@
 
 **Purpose**: Responsive design, empty states, final UX refinements
 
-- [ ] T041 [P] Add responsive design breakpoints (mobile-first: card layout on mobile, table-like on desktop) in css/layout.css and css/components.css
-- [ ] T042 [P] Add empty state messages ("Nenhum evento encontrado" with filter reset suggestion) to event-list view in js/ui/views/event-list.js
-- [ ] T043 [P] Add loading state indicator during database initialization in js/app.js
-- [ ] T044 Add navigation highlighting (active route visual indicator) in js/ui/router.js and css/layout.css
-- [ ] T045 Run quickstart.md validation: verify app loads, seed works, all routes navigate, filters function, CRUD complete, export/import works, PWA installs, offline mode functional
+- [X] T041 [P] Add responsive design breakpoints (mobile-first: card layout on mobile, table-like on desktop) in css/layout.css and css/components.css
+- [X] T042 [P] Add empty state messages ("Nenhum evento encontrado" with filter reset suggestion) to event-list view in js/ui/views/event-list.js
+- [X] T043 [P] Add loading state indicator during database initialization in js/app.js
+- [X] T044 Add navigation highlighting (active route visual indicator) in js/ui/router.js and css/layout.css
+- [X] T045 Run quickstart.md validation: verify app loads, seed works, all routes navigate, filters function, CRUD complete, export/import works, PWA installs, offline mode functional
 
 ---
 
