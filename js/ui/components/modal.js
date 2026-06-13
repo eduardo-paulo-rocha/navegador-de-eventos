@@ -11,16 +11,16 @@
  * @returns {Promise<boolean>} Resolves true if confirmed, false if cancelled
  */
 export function showModal({ title, message, confirmText = 'Confirmar', cancelText = 'Cancelar', danger = false }) {
-  return new Promise(resolve => {
-    const container = document.getElementById('modal-container');
-    if (!container) { resolve(false); return; }
+    return new Promise(resolve => {
+        const container = document.getElementById('modal-container');
+        if (!container) { resolve(false); return; }
 
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop';
+        const backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop';
 
-    const btnClass = danger ? 'btn btn--danger' : 'btn btn--primary';
+        const btnClass = danger ? 'btn btn--danger' : 'btn btn--primary';
 
-    backdrop.innerHTML = `
+        backdrop.innerHTML = `
       <div class="modal">
         <h2 class="modal__title">${escapeHtml(title)}</h2>
         <p class="modal__message">${escapeHtml(message)}</p>
@@ -31,26 +31,26 @@ export function showModal({ title, message, confirmText = 'Confirmar', cancelTex
       </div>
     `;
 
-    function close(result) {
-      backdrop.remove();
-      resolve(result);
-    }
+        function close(result) {
+            backdrop.remove();
+            resolve(result);
+        }
 
-    backdrop.querySelector('[data-action="confirm"]').addEventListener('click', () => close(true));
-    backdrop.querySelector('[data-action="cancel"]').addEventListener('click', () => close(false));
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) close(false);
+        backdrop.querySelector('[data-action="confirm"]').addEventListener('click', () => close(true));
+        backdrop.querySelector('[data-action="cancel"]').addEventListener('click', () => close(false));
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) close(false);
+        });
+
+        container.appendChild(backdrop);
+
+        // Focus confirm button for accessibility
+        backdrop.querySelector('[data-action="cancel"]').focus();
     });
-
-    container.appendChild(backdrop);
-
-    // Focus confirm button for accessibility
-    backdrop.querySelector('[data-action="cancel"]').focus();
-  });
 }
 
 function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
 }

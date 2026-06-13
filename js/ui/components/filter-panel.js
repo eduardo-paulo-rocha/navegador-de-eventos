@@ -8,12 +8,12 @@ import * as EventStore from '../../data/event-store.js';
  * @returns {{ element: HTMLElement, getFilters: Function }}
  */
 export async function createFilterPanel({ onChange }) {
-  const categories = await EventStore.getCategories();
+    const categories = await EventStore.getCategories();
 
-  const panel = document.createElement('div');
-  panel.className = 'filter-panel';
+    const panel = document.createElement('div');
+    panel.className = 'filter-panel';
 
-  panel.innerHTML = `
+    panel.innerHTML = `
     <!-- Grau Range -->
     <div class="filter-group">
       <label class="filter-group__label">Grau</label>
@@ -70,39 +70,39 @@ export async function createFilterPanel({ onChange }) {
     </div>
   `;
 
-  function getFilters() {
-    const grauMin = parseInt(panel.querySelector('#filter-grau-min').value, 10) || 1;
-    const grauMax = parseInt(panel.querySelector('#filter-grau-max').value, 10) || 12;
-    const tipoRadio = panel.querySelector('input[name="filter-tipo"]:checked');
-    const tipo = tipoRadio?.value || null;
-    const checkedCats = [...panel.querySelectorAll('#filter-categorias input:checked')].map(cb => cb.value);
-    const allCatsChecked = checkedCats.length === categories.length;
-    const texto = panel.querySelector('#filter-texto').value.trim();
-    const showInactive = panel.querySelector('#filter-show-inactive').checked;
+    function getFilters() {
+        const grauMin = parseInt(panel.querySelector('#filter-grau-min').value, 10) || 1;
+        const grauMax = parseInt(panel.querySelector('#filter-grau-max').value, 10) || 12;
+        const tipoRadio = panel.querySelector('input[name="filter-tipo"]:checked');
+        const tipo = tipoRadio?.value || null;
+        const checkedCats = [...panel.querySelectorAll('#filter-categorias input:checked')].map(cb => cb.value);
+        const allCatsChecked = checkedCats.length === categories.length;
+        const texto = panel.querySelector('#filter-texto').value.trim();
+        const showInactive = panel.querySelector('#filter-show-inactive').checked;
 
-    return {
-      grauMin,
-      grauMax,
-      tipo: tipo || null,
-      categorias: allCatsChecked ? [] : checkedCats,
-      texto,
-      ativo: showInactive ? null : true
-    };
-  }
+        return {
+            grauMin,
+            grauMax,
+            tipo: tipo || null,
+            categorias: allCatsChecked ? [] : checkedCats,
+            texto,
+            ativo: showInactive ? null : true
+        };
+    }
 
-  // Attach change listeners
-  panel.addEventListener('input', () => onChange(getFilters()));
-  panel.addEventListener('change', () => onChange(getFilters()));
+    // Attach change listeners
+    panel.addEventListener('input', () => onChange(getFilters()));
+    panel.addEventListener('change', () => onChange(getFilters()));
 
-  return { element: panel, getFilters };
+    return { element: panel, getFilters };
 }
 
 function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
 }
 
 function escapeAttr(str) {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }

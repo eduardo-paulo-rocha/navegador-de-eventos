@@ -6,9 +6,9 @@ import { showToast } from '../components/toast.js';
  * Render the settings view.
  */
 export async function renderSettings() {
-  const main = document.getElementById('app-main');
+    const main = document.getElementById('app-main');
 
-  main.innerHTML = `
+    main.innerHTML = `
     <div class="settings">
       <h2 class="settings__title">Configurações</h2>
 
@@ -34,49 +34,49 @@ export async function renderSettings() {
     </div>
   `;
 
-  // Export
-  document.getElementById('btn-export').addEventListener('click', async () => {
-    try {
-      const json = await EventStore.exportData();
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `navegador-eventos-${new Date().toISOString().split('T')[0]}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Dados exportados com sucesso', 'success');
-    } catch (err) {
-      showToast('Erro ao exportar dados', 'error');
-    }
-  });
+    // Export
+    document.getElementById('btn-export').addEventListener('click', async () => {
+        try {
+            const json = await EventStore.exportData();
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `navegador-eventos-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Dados exportados com sucesso', 'success');
+        } catch (err) {
+            showToast('Erro ao exportar dados', 'error');
+        }
+    });
 
-  // Import
-  const fileInput = document.getElementById('import-file');
-  const importBtn = document.getElementById('btn-import');
+    // Import
+    const fileInput = document.getElementById('import-file');
+    const importBtn = document.getElementById('btn-import');
 
-  fileInput.addEventListener('change', () => {
-    importBtn.disabled = !fileInput.files.length;
-  });
+    fileInput.addEventListener('change', () => {
+        importBtn.disabled = !fileInput.files.length;
+    });
 
-  importBtn.addEventListener('click', async () => {
-    const file = fileInput.files[0];
-    if (!file) return;
+    importBtn.addEventListener('click', async () => {
+        const file = fileInput.files[0];
+        if (!file) return;
 
-    try {
-      const text = await file.text();
-      const result = await EventStore.importData(text);
-      const resultEl = document.getElementById('import-result');
-      resultEl.innerHTML = `
+        try {
+            const text = await file.text();
+            const result = await EventStore.importData(text);
+            const resultEl = document.getElementById('import-result');
+            resultEl.innerHTML = `
         <p style="color: var(--color-success); font-size: var(--text-sm);">
           ✓ Importação concluída: ${result.added} adicionado(s), ${result.updated} atualizado(s)
         </p>
       `;
-      showToast('Dados importados com sucesso', 'success');
-      fileInput.value = '';
-      importBtn.disabled = true;
-    } catch (err) {
-      showToast(err.message || 'Erro ao importar dados', 'error');
-    }
-  });
+            showToast('Dados importados com sucesso', 'success');
+            fileInput.value = '';
+            importBtn.disabled = true;
+        } catch (err) {
+            showToast(err.message || 'Erro ao importar dados', 'error');
+        }
+    });
 }

@@ -9,27 +9,27 @@ import { showToast } from '../components/toast.js';
  * @param {Object} [params] - { id } for edit mode, empty for create
  */
 export async function renderEventForm(params = {}) {
-  const main = document.getElementById('app-main');
-  const isEdit = !!params.id;
-  let evento = null;
+    const main = document.getElementById('app-main');
+    const isEdit = !!params.id;
+    let evento = null;
 
-  if (isEdit) {
-    evento = await EventStore.getById(Number(params.id));
-    if (!evento) {
-      main.innerHTML = `
+    if (isEdit) {
+        evento = await EventStore.getById(Number(params.id));
+        if (!evento) {
+            main.innerHTML = `
         <div class="empty-state">
           <div class="empty-state__icon">🔍</div>
           <h3 class="empty-state__title">Evento não encontrado</h3>
           <a href="#/eventos" class="btn btn--primary" style="margin-top: var(--space-4);">Voltar à lista</a>
         </div>
       `;
-      return;
+            return;
+        }
     }
-  }
 
-  const categories = await EventStore.getCategories();
+    const categories = await EventStore.getCategories();
 
-  main.innerHTML = `
+    main.innerHTML = `
     <div class="event-form">
       <h2 class="event-form__title">${isEdit ? 'Editar Evento' : 'Novo Evento'}</h2>
 
@@ -91,106 +91,106 @@ export async function renderEventForm(params = {}) {
     </div>
   `;
 
-  // Creatable select for Categoria
-  setupCreatableSelect(categories);
+    // Creatable select for Categoria
+    setupCreatableSelect(categories);
 
-  // Form submission
-  document.getElementById('event-form-el').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearErrors();
+    // Form submission
+    document.getElementById('event-form-el').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearErrors();
 
-    const data = {
-      grau: parseInt(document.getElementById('field-grau').value, 10),
-      tipo: document.getElementById('field-tipo').value,
-      nome: document.getElementById('field-nome').value,
-      categoria: document.getElementById('field-categoria').value,
-      descricao: document.getElementById('field-descricao').value
-    };
+        const data = {
+            grau: parseInt(document.getElementById('field-grau').value, 10),
+            tipo: document.getElementById('field-tipo').value,
+            nome: document.getElementById('field-nome').value,
+            categoria: document.getElementById('field-categoria').value,
+            descricao: document.getElementById('field-descricao').value
+        };
 
-    const result = validate(data);
-    if (!result.valid) {
-      result.errors.forEach(err => showFieldError(err.field, err.message));
-      return;
-    }
+        const result = validate(data);
+        if (!result.valid) {
+            result.errors.forEach(err => showFieldError(err.field, err.message));
+            return;
+        }
 
-    try {
-      if (isEdit) {
-        await EventStore.update(evento.id, data);
-        showToast('Evento atualizado com sucesso', 'success');
-        navigate(`#/eventos/${evento.id}`);
-      } else {
-        const newId = await EventStore.create(data);
-        showToast('Evento criado com sucesso', 'success');
-        navigate(`#/eventos/${newId}`);
-      }
-    } catch (err) {
-      if (err.errors) {
-        err.errors.forEach(e => showFieldError(e.field, e.message));
-      } else {
-        showToast(err.message || 'Erro ao salvar evento', 'error');
-      }
-    }
-  });
+        try {
+            if (isEdit) {
+                await EventStore.update(evento.id, data);
+                showToast('Evento atualizado com sucesso', 'success');
+                navigate(`#/eventos/${evento.id}`);
+            } else {
+                const newId = await EventStore.create(data);
+                showToast('Evento criado com sucesso', 'success');
+                navigate(`#/eventos/${newId}`);
+            }
+        } catch (err) {
+            if (err.errors) {
+                err.errors.forEach(e => showFieldError(e.field, e.message));
+            } else {
+                showToast(err.message || 'Erro ao salvar evento', 'error');
+            }
+        }
+    });
 }
 
 function setupCreatableSelect(categories) {
-  const input = document.getElementById('field-categoria');
-  const dropdown = document.getElementById('categoria-dropdown');
-  if (!input || !dropdown) return;
+    const input = document.getElementById('field-categoria');
+    const dropdown = document.getElementById('categoria-dropdown');
+    if (!input || !dropdown) return;
 
-  function renderOptions(filter = '') {
-    const search = filter.toLowerCase();
-    const matches = categories.filter(c => c.toLowerCase().includes(search));
+    function renderOptions(filter = '') {
+        const search = filter.toLowerCase();
+        const matches = categories.filter(c => c.toLowerCase().includes(search));
 
-    let html = matches.map(c =>
-      `<div class="creatable-select__option" data-value="${escapeAttr(c)}">${escapeHtml(c)}</div>`
-    ).join('');
+        let html = matches.map(c =>
+            `<div class="creatable-select__option" data-value="${escapeAttr(c)}">${escapeHtml(c)}</div>`
+        ).join('');
 
-    if (filter && !categories.some(c => c.toLowerCase() === search)) {
-      html += `<div class="creatable-select__option creatable-select__option--create" data-value="${escapeAttr(filter)}">
+        if (filter && !categories.some(c => c.toLowerCase() === search)) {
+            html += `<div class="creatable-select__option creatable-select__option--create" data-value="${escapeAttr(filter)}">
         Criar "${escapeHtml(filter)}"
       </div>`;
+        }
+
+        dropdown.innerHTML = html;
+        dropdown.style.display = html ? 'block' : 'none';
+
+        dropdown.querySelectorAll('.creatable-select__option').forEach(opt => {
+            opt.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                input.value = opt.dataset.value;
+                dropdown.style.display = 'none';
+            });
+        });
     }
 
-    dropdown.innerHTML = html;
-    dropdown.style.display = html ? 'block' : 'none';
-
-    dropdown.querySelectorAll('.creatable-select__option').forEach(opt => {
-      opt.addEventListener('mousedown', (e) => {
-        e.preventDefault();
-        input.value = opt.dataset.value;
-        dropdown.style.display = 'none';
-      });
+    input.addEventListener('focus', () => renderOptions(input.value));
+    input.addEventListener('input', () => renderOptions(input.value));
+    input.addEventListener('blur', () => {
+        setTimeout(() => { dropdown.style.display = 'none'; }, 150);
     });
-  }
-
-  input.addEventListener('focus', () => renderOptions(input.value));
-  input.addEventListener('input', () => renderOptions(input.value));
-  input.addEventListener('blur', () => {
-    setTimeout(() => { dropdown.style.display = 'none'; }, 150);
-  });
 }
 
 function showFieldError(field, message) {
-  const errorEl = document.getElementById(`error-${field}`);
-  const inputEl = document.getElementById(`field-${field}`);
-  if (errorEl) errorEl.textContent = message;
-  if (inputEl) inputEl.classList.add('form-input--error', 'form-select--error', 'form-textarea--error');
+    const errorEl = document.getElementById(`error-${field}`);
+    const inputEl = document.getElementById(`field-${field}`);
+    if (errorEl) errorEl.textContent = message;
+    if (inputEl) inputEl.classList.add('form-input--error', 'form-select--error', 'form-textarea--error');
 }
 
 function clearErrors() {
-  document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
-  document.querySelectorAll('.form-input--error, .form-select--error, .form-textarea--error').forEach(el => {
-    el.classList.remove('form-input--error', 'form-select--error', 'form-textarea--error');
-  });
+    document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+    document.querySelectorAll('.form-input--error, .form-select--error, .form-textarea--error').forEach(el => {
+        el.classList.remove('form-input--error', 'form-select--error', 'form-textarea--error');
+    });
 }
 
 function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
 }
 
 function escapeAttr(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }

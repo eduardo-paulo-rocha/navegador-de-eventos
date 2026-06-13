@@ -4,7 +4,7 @@ import { Dexie } from '../lib/dexie.min.mjs';
 const db = new Dexie('NavegadorDeEventos');
 
 db.version(1).stores({
-  eventos: '++id, grau, tipo, categoria, ativo, nome'
+    eventos: '++id, grau, tipo, categoria, ativo, nome'
 });
 
 export default db;

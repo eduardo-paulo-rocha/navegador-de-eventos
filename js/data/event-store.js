@@ -7,7 +7,7 @@ import { validate } from './event-validator.js';
  * Initialize the database. Seeds data on first run.
  */
 export async function init() {
-  await seedDatabase();
+    await seedDatabase();
 }
 
 /**
@@ -16,48 +16,48 @@ export async function init() {
  * @returns {Promise<Object[]>}
  */
 export async function queryEvents(filters = {}) {
-  const {
-    grauMin = 1,
-    grauMax = 12,
-    tipo = null,
-    categorias = [],
-    texto = '',
-    ativo = true
-  } = filters;
+    const {
+        grauMin = 1,
+        grauMax = 12,
+        tipo = null,
+        categorias = [],
+        texto = '',
+        ativo = true
+    } = filters;
 
-  let collection = db.eventos.where('ativo').equals(ativo ? 1 : 0);
+    let collection = db.eventos.where('ativo').equals(ativo ? 1 : 0);
 
-  // Dexie stores booleans as 0/1 in indexes — use toArray and filter in memory
-  let results = await db.eventos.toArray();
+    // Dexie stores booleans as 0/1 in indexes — use toArray and filter in memory
+    let results = await db.eventos.toArray();
 
-  results = results.filter(e => {
-    // Ativo filter (null = show all)
-    if (ativo !== null && ativo !== undefined && e.ativo !== ativo) return false;
+    results = results.filter(e => {
+        // Ativo filter (null = show all)
+        if (ativo !== null && ativo !== undefined && e.ativo !== ativo) return false;
 
-    // Grau range
-    if (e.grau < grauMin || e.grau > grauMax) return false;
+        // Grau range
+        if (e.grau < grauMin || e.grau > grauMax) return false;
 
-    // Tipo filter
-    if (tipo && e.tipo !== tipo) return false;
+        // Tipo filter
+        if (tipo && e.tipo !== tipo) return false;
 
-    // Categorias filter (multi-select)
-    if (categorias.length > 0 && !categorias.includes(e.categoria)) return false;
+        // Categorias filter (multi-select)
+        if (categorias.length > 0 && !categorias.includes(e.categoria)) return false;
 
-    // Text search (nome + descricao, case-insensitive)
-    if (texto) {
-      const search = texto.toLowerCase();
-      const inNome = e.nome.toLowerCase().includes(search);
-      const inDescricao = e.descricao.toLowerCase().includes(search);
-      if (!inNome && !inDescricao) return false;
-    }
+        // Text search (nome + descricao, case-insensitive)
+        if (texto) {
+            const search = texto.toLowerCase();
+            const inNome = e.nome.toLowerCase().includes(search);
+            const inDescricao = e.descricao.toLowerCase().includes(search);
+            if (!inNome && !inDescricao) return false;
+        }
 
-    return true;
-  });
+        return true;
+    });
 
-  // Sort by grau ascending, then nome
-  results.sort((a, b) => a.grau - b.grau || a.nome.localeCompare(b.nome));
+    // Sort by grau ascending, then nome
+    results.sort((a, b) => a.grau - b.grau || a.nome.localeCompare(b.nome));
 
-  return results;
+    return results;
 }
 
 /**
@@ -66,7 +66,7 @@ export async function queryEvents(filters = {}) {
  * @returns {Promise<Object|undefined>}
  */
 export async function getById(id) {
-  return db.eventos.get(Number(id));
+    return db.eventos.get(Number(id));
 }
 
 /**
@@ -75,21 +75,21 @@ export async function getById(id) {
  * @returns {Promise<number>}
  */
 export async function create(data) {
-  const result = validate(data);
-  if (!result.valid) {
-    const err = new Error('Validation failed');
-    err.errors = result.errors;
-    throw err;
-  }
+    const result = validate(data);
+    if (!result.valid) {
+        const err = new Error('Validation failed');
+        err.errors = result.errors;
+        throw err;
+    }
 
-  return db.eventos.add({
-    grau: Number(data.grau),
-    tipo: data.tipo,
-    nome: String(data.nome).trim(),
-    categoria: String(data.categoria).trim(),
-    descricao: String(data.descricao).trim(),
-    ativo: true
-  });
+    return db.eventos.add({
+        grau: Number(data.grau),
+        tipo: data.tipo,
+        nome: String(data.nome).trim(),
+        categoria: String(data.categoria).trim(),
+        descricao: String(data.descricao).trim(),
+        ativo: true
+    });
 }
 
 /**
@@ -98,27 +98,27 @@ export async function create(data) {
  * @param {Object} data - Fields to update
  */
 export async function update(id, data) {
-  const existing = await db.eventos.get(Number(id));
-  if (!existing) {
-    const err = new Error('Evento não encontrado');
-    err.code = 'NOT_FOUND';
-    throw err;
-  }
+    const existing = await db.eventos.get(Number(id));
+    if (!existing) {
+        const err = new Error('Evento não encontrado');
+        err.code = 'NOT_FOUND';
+        throw err;
+    }
 
-  const result = validate(data);
-  if (!result.valid) {
-    const err = new Error('Validation failed');
-    err.errors = result.errors;
-    throw err;
-  }
+    const result = validate(data);
+    if (!result.valid) {
+        const err = new Error('Validation failed');
+        err.errors = result.errors;
+        throw err;
+    }
 
-  await db.eventos.update(Number(id), {
-    grau: Number(data.grau),
-    tipo: data.tipo,
-    nome: String(data.nome).trim(),
-    categoria: String(data.categoria).trim(),
-    descricao: String(data.descricao).trim()
-  });
+    await db.eventos.update(Number(id), {
+        grau: Number(data.grau),
+        tipo: data.tipo,
+        nome: String(data.nome).trim(),
+        categoria: String(data.categoria).trim(),
+        descricao: String(data.descricao).trim()
+    });
 }
 
 /**
@@ -127,7 +127,7 @@ export async function update(id, data) {
  * @param {boolean} ativo
  */
 export async function setAtivo(id, ativo) {
-  await db.eventos.update(Number(id), { ativo: Boolean(ativo) });
+    await db.eventos.update(Number(id), { ativo: Boolean(ativo) });
 }
 
 /**
@@ -135,7 +135,7 @@ export async function setAtivo(id, ativo) {
  * @param {number} id
  */
 export async function remove(id) {
-  await db.eventos.delete(Number(id));
+    await db.eventos.delete(Number(id));
 }
 
 /**
@@ -143,8 +143,8 @@ export async function remove(id) {
  * @returns {Promise<string[]>}
  */
 export async function getCategories() {
-  const keys = await db.eventos.orderBy('categoria').uniqueKeys();
-  return keys;
+    const keys = await db.eventos.orderBy('categoria').uniqueKeys();
+    return keys;
 }
 
 /**
@@ -152,12 +152,12 @@ export async function getCategories() {
  * @returns {Promise<string>}
  */
 export async function exportData() {
-  const eventos = await db.eventos.toArray();
-  return JSON.stringify({
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    eventos
-  }, null, 2);
+    const eventos = await db.eventos.toArray();
+    return JSON.stringify({
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        eventos
+    }, null, 2);
 }
 
 /**
@@ -166,34 +166,34 @@ export async function exportData() {
  * @returns {Promise<{added: number, updated: number}>}
  */
 export async function importData(json) {
-  let parsed;
-  try {
-    parsed = JSON.parse(json);
-  } catch {
-    const err = new Error('JSON inválido');
-    err.code = 'IMPORT_ERROR';
-    throw err;
-  }
-
-  if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.eventos)) {
-    const err = new Error('Formato de exportação inválido');
-    err.code = 'IMPORT_ERROR';
-    throw err;
-  }
-
-  let added = 0;
-  let updated = 0;
-
-  for (const evento of parsed.eventos) {
-    const existing = evento.id ? await db.eventos.get(evento.id) : null;
-    if (existing) {
-      updated++;
-    } else {
-      added++;
+    let parsed;
+    try {
+        parsed = JSON.parse(json);
+    } catch {
+        const err = new Error('JSON inválido');
+        err.code = 'IMPORT_ERROR';
+        throw err;
     }
-  }
 
-  await db.eventos.bulkPut(parsed.eventos);
+    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.eventos)) {
+        const err = new Error('Formato de exportação inválido');
+        err.code = 'IMPORT_ERROR';
+        throw err;
+    }
 
-  return { added, updated };
+    let added = 0;
+    let updated = 0;
+
+    for (const evento of parsed.eventos) {
+        const existing = evento.id ? await db.eventos.get(evento.id) : null;
+        if (existing) {
+            updated++;
+        } else {
+            added++;
+        }
+    }
+
+    await db.eventos.bulkPut(parsed.eventos);
+
+    return { added, updated };
 }

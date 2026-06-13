@@ -11,15 +11,15 @@ import { navigate } from '../router.js';
  * @returns {HTMLElement}
  */
 export function createEventCard(evento, { onRefresh } = {}) {
-  const card = document.createElement('div');
-  card.className = `card ${evento.ativo ? '' : 'card--inactive'}`;
+    const card = document.createElement('div');
+    card.className = `card ${evento.ativo ? '' : 'card--inactive'}`;
 
-  const tipoClass = evento.tipo === 'Sorte' ? 'event-card__tipo--sorte' : 'event-card__tipo--reves';
-  const truncDesc = evento.descricao.length > 50
-    ? evento.descricao.substring(0, 50) + '…'
-    : evento.descricao;
+    const tipoClass = evento.tipo === 'Sorte' ? 'event-card__tipo--sorte' : 'event-card__tipo--reves';
+    const truncDesc = evento.descricao.length > 50
+        ? evento.descricao.substring(0, 50) + '…'
+        : evento.descricao;
 
-  card.innerHTML = `
+    card.innerHTML = `
     <div class="event-card">
       <div class="event-card__meta">
         <span class="event-card__grau">${evento.grau}</span>
@@ -40,50 +40,50 @@ export function createEventCard(evento, { onRefresh } = {}) {
     </div>
   `;
 
-  // Click card body to navigate to detail
-  card.querySelector('.event-card__body').addEventListener('click', () => {
-    navigate(`#/eventos/${evento.id}`);
-  });
-
-  card.querySelector('.event-card__meta').addEventListener('click', () => {
-    navigate(`#/eventos/${evento.id}`);
-  });
-
-  // Action buttons
-  card.querySelector('[data-action="edit"]').addEventListener('click', (e) => {
-    e.stopPropagation();
-    navigate(`#/eventos/${evento.id}/editar`);
-  });
-
-  card.querySelector('[data-action="toggle"]').addEventListener('click', async (e) => {
-    e.stopPropagation();
-    const newStatus = !evento.ativo;
-    await EventStore.setAtivo(evento.id, newStatus);
-    showToast(newStatus ? 'Evento ativado' : 'Evento inativado', 'success');
-    if (onRefresh) onRefresh();
-  });
-
-  card.querySelector('[data-action="delete"]').addEventListener('click', async (e) => {
-    e.stopPropagation();
-    const confirmed = await showModal({
-      title: 'Excluir Evento',
-      message: `Tem certeza que deseja excluir "${evento.nome}"? Esta ação não pode ser desfeita.`,
-      confirmText: 'Excluir',
-      cancelText: 'Cancelar',
-      danger: true
+    // Click card body to navigate to detail
+    card.querySelector('.event-card__body').addEventListener('click', () => {
+        navigate(`#/eventos/${evento.id}`);
     });
-    if (confirmed) {
-      await EventStore.remove(evento.id);
-      showToast('Evento excluído', 'success');
-      if (onRefresh) onRefresh();
-    }
-  });
 
-  return card;
+    card.querySelector('.event-card__meta').addEventListener('click', () => {
+        navigate(`#/eventos/${evento.id}`);
+    });
+
+    // Action buttons
+    card.querySelector('[data-action="edit"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigate(`#/eventos/${evento.id}/editar`);
+    });
+
+    card.querySelector('[data-action="toggle"]').addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const newStatus = !evento.ativo;
+        await EventStore.setAtivo(evento.id, newStatus);
+        showToast(newStatus ? 'Evento ativado' : 'Evento inativado', 'success');
+        if (onRefresh) onRefresh();
+    });
+
+    card.querySelector('[data-action="delete"]').addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const confirmed = await showModal({
+            title: 'Excluir Evento',
+            message: `Tem certeza que deseja excluir "${evento.nome}"? Esta ação não pode ser desfeita.`,
+            confirmText: 'Excluir',
+            cancelText: 'Cancelar',
+            danger: true
+        });
+        if (confirmed) {
+            await EventStore.remove(evento.id);
+            showToast('Evento excluído', 'success');
+            if (onRefresh) onRefresh();
+        }
+    });
+
+    return card;
 }
 
 function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
 }
