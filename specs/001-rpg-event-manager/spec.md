@@ -152,7 +152,7 @@ Como mestre de RPG, quero que meus dados sejam mantidos independente do navegado
 
 ### Functional Requirements
 
-- **FR-001**: O sistema DEVE permitir criar eventos com os campos: Grau (1–12), Tipo ("Sorte" ou "Revés"), Nome do evento, Categoria e Descrição.
+- **FR-001**: O sistema DEVE permitir criar eventos com os campos: Grau (1–12), Tipo ("Sorte" ou "Revés"), Nome do evento, Categoria (seleção das existentes com opção de digitar nova — creatable select) e Descrição.
 - **FR-002**: O sistema DEVE permitir visualizar a lista de eventos exibindo Grau, Tipo, Nome, Categoria e os 50 primeiros caracteres da Descrição.
 - **FR-003**: O sistema DEVE permitir filtrar eventos por faixa de Grau (range de valor mínimo a máximo).
 - **FR-004**: O sistema DEVE permitir filtrar eventos por Tipo (Sorte ou Revés).
@@ -162,14 +162,15 @@ Como mestre de RPG, quero que meus dados sejam mantidos independente do navegado
 - **FR-008**: O sistema DEVE permitir editar qualquer campo de um evento existente.
 - **FR-009**: O sistema DEVE permitir ativar e inativar eventos sem excluí-los.
 - **FR-010**: O sistema DEVE permitir excluir permanentemente um evento, com confirmação prévia.
-- **FR-011**: O sistema DEVE carregar automaticamente os 133 eventos do arquivo CSV seed no primeiro uso.
-- **FR-012**: O sistema DEVE persistir todos os dados localmente, sobrevivendo a fechamento de abas, troca de navegador e modo incógnito no mesmo dispositivo.
+- **FR-011**: O sistema DEVE carregar automaticamente os 133 eventos do arquivo CSV seed no primeiro uso, removendo sufixos-artefato de referência (padrão regex de nomes de arquivo .md com sufixo opcional +N) do campo Descrição durante o parsing.
+- **FR-012**: O sistema DEVE persistir todos os dados localmente via IndexedDB, sobrevivendo a fechamento de abas e reinicializações do navegador.
 - **FR-013**: O sistema DEVE funcionar integralmente offline após o primeiro carregamento.
 - **FR-014**: O sistema DEVE ser instalável como PWA no dispositivo do usuário.
 - **FR-015**: O sistema DEVE validar campos obrigatórios e regras de domínio (Grau 1–12, Tipo válido) antes de salvar.
 - **FR-016**: O sistema NÃO DEVE requerer autenticação ou backend.
 - **FR-017**: O sistema DEVE operar exclusivamente com arquivos estáticos (HTML, CSS, JS).
 - **FR-018**: O sistema DEVE gerar automaticamente o Id (PK) de novos eventos.
+- **FR-019**: O sistema DEVE permitir exportar todos os dados em formato JSON e importar um arquivo JSON para restaurar ou transferir dados entre navegadores.
 
 ### Key Entities
 
@@ -182,10 +183,18 @@ Como mestre de RPG, quero que meus dados sejam mantidos independente do navegado
 - **SC-001**: O usuário consegue localizar um evento específico aplicando filtros em menos de 10 segundos.
 - **SC-002**: A aplicação carrega completamente e exibe a lista de eventos em menos de 3 segundos no primeiro acesso.
 - **SC-003**: 100% das funcionalidades (CRUD, filtros, listagem) operam sem conexão à internet após a primeira carga.
-- **SC-004**: Os dados persistem entre sessões, navegadores e modo incógnito no mesmo dispositivo sem perda.
+- **SC-004**: Os dados persistem entre sessões no mesmo navegador sem perda; transferência entre navegadores distintos é possível via exportação/importação JSON.
 - **SC-005**: A aplicação é instalável como PWA e passa em auditorias de PWA (manifest válido, service worker ativo, ícones configurados).
 - **SC-006**: O seed inicial popula corretamente todos os 133 eventos do CSV no primeiro uso sem duplicação em recargas subsequentes.
 - **SC-007**: A interface possui aparência moderna, coesa e distinta de templates genéricos, com identidade visual própria.
+
+## Clarifications
+
+### Session 2026-06-13
+
+- Q: Os sufixos-artefato no campo Descrição do CSV (ex: "Faca-uma-busca-a-respeito-do-conceito-de-duality-d-1.md+3") devem ser mantidos ou removidos? → A: Remover automaticamente durante o parsing do seed.
+- Q: A Categoria no formulário deve ser texto livre, seleção fechada ou seleção com opção de nova? → A: Seleção das existentes com opção de digitar nova (creatable select).
+- Q: Como garantir persistência entre navegadores diferentes no mesmo dispositivo? → A: IndexedDB para persistência principal + funcionalidade de exportar/importar dados (JSON) para transferência manual entre browsers.
 
 ## Assumptions
 

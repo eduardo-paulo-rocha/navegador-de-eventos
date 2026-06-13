@@ -32,5 +32,6 @@
 ## Notes
 
 - Assumption about IndexedDB in the Assumptions section is the only mention of a specific technology; this is acceptable as it documents a design constraint reasoning, not an implementation directive.
-- The persistence requirement across different browsers is addressed by documenting that an export/import mechanism will be needed, as no purely client-side technology shares data across browser vendors.
-- All 18 functional requirements are testable and verifiable.
+- The persistence requirement across different browsers is addressed via export/import JSON (FR-019), as no purely client-side technology shares data across browser vendors.
+- All 19 functional requirements are testable and verifiable.
+- Clarification session resolved: seed data cleanup, category input UX, and cross-browser persistence strategy.
