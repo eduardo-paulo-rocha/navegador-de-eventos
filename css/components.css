@@ -61,6 +61,12 @@
     font-size: var(--text-xs);
 }
 
+.btn--disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
 .btn--icon {
     padding: var(--space-2);
     width: 36px;

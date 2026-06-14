@@ -1,6 +1,29 @@
 // js/ui/components/filter-panel.js — Filter controls component
 import * as EventStore from '../../data/event-store.js';
 
+const FILTER_STORAGE_KEY = 'eventFilters';
+
+/**
+ * Save current filters to sessionStorage.
+ */
+function saveFilters(filters) {
+    sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(filters));
+}
+
+/**
+ * Load saved filters from sessionStorage.
+ * @returns {Object|null}
+ */
+function loadSavedFilters() {
+    const stored = sessionStorage.getItem(FILTER_STORAGE_KEY);
+    if (!stored) return null;
+    try {
+        return JSON.parse(stored);
+    } catch {
+        return null;
+    }
+}
+
 /**
  * Create the filter panel DOM element.
  * @param {Object} options
@@ -9,9 +32,19 @@ import * as EventStore from '../../data/event-store.js';
  */
 export async function createFilterPanel({ onChange }) {
     const categories = await EventStore.getCategories();
+    const saved = loadSavedFilters();
 
     const panel = document.createElement('div');
     panel.className = 'filter-panel';
+
+    const savedTipo = saved?.tipo || '';
+    const savedGrauMin = saved?.grauMin ?? 1;
+    const savedGrauMax = saved?.grauMax ?? 12;
+    const savedTexto = saved?.texto || '';
+    const savedShowInactive = saved?.ativo === null;
+    // If saved categorias is empty array, all are checked; otherwise only the saved ones
+    const savedCategorias = saved?.categorias || [];
+    const allCatsChecked = savedCategorias.length === 0;
 
     panel.innerHTML = `
     <!-- Grau Range -->
@@ -19,10 +52,10 @@ export async function createFilterPanel({ onChange }) {
       <label class="filter-group__label">Grau</label>
       <div class="filter-range">
         <input type="number" class="form-input filter-range__input" id="filter-grau-min"
-               min="1" max="12" value="1" aria-label="Grau mínimo">
+               min="1" max="12" value="${savedGrauMin}" aria-label="Grau mínimo">
         <span class="filter-range__sep">—</span>
         <input type="number" class="form-input filter-range__input" id="filter-grau-max"
-               min="1" max="12" value="12" aria-label="Grau máximo">
+               min="1" max="12" value="${savedGrauMax}" aria-label="Grau máximo">
       </div>
     </div>
 
@@ -31,13 +64,13 @@ export async function createFilterPanel({ onChange }) {
       <label class="filter-group__label">Tipo</label>
       <div>
         <label class="filter-radio">
-          <input type="radio" name="filter-tipo" value="" checked> Todos
+          <input type="radio" name="filter-tipo" value="" ${savedTipo === '' ? 'checked' : ''}> Todos
         </label>
         <label class="filter-radio">
-          <input type="radio" name="filter-tipo" value="Sorte"> Sorte
+          <input type="radio" name="filter-tipo" value="Sorte" ${savedTipo === 'Sorte' ? 'checked' : ''}> Sorte
         </label>
         <label class="filter-radio">
-          <input type="radio" name="filter-tipo" value="Revés"> Revés
+          <input type="radio" name="filter-tipo" value="Revés" ${savedTipo === 'Revés' ? 'checked' : ''}> Revés
         </label>
       </div>
     </div>
@@ -46,11 +79,14 @@ export async function createFilterPanel({ onChange }) {
     <div class="filter-group">
       <label class="filter-group__label">Categorias</label>
       <div class="filter-checkboxes" id="filter-categorias">
-        ${categories.map(cat => `
+        ${categories.map(cat => {
+        const isChecked = allCatsChecked || savedCategorias.includes(cat);
+        return `
           <label class="filter-checkbox">
-            <input type="checkbox" value="${escapeAttr(cat)}" checked> ${escapeHtml(cat)}
+            <input type="checkbox" value="${escapeAttr(cat)}" ${isChecked ? 'checked' : ''}> ${escapeHtml(cat)}
           </label>
-        `).join('')}
+        `;
+    }).join('')}
       </div>
     </div>
 
@@ -58,14 +94,14 @@ export async function createFilterPanel({ onChange }) {
     <div class="filter-group filter-search">
       <label class="filter-group__label">Buscar</label>
       <input type="search" class="form-input" id="filter-texto"
-             placeholder="Buscar em nome e descrição…" aria-label="Buscar eventos">
+             placeholder="Buscar em nome e descrição…" aria-label="Buscar eventos" value="${escapeAttr(savedTexto)}">
     </div>
 
     <!-- Show Inactive Toggle -->
     <div class="filter-group">
       <label class="filter-group__label">Visibilidade</label>
       <label class="filter-checkbox">
-        <input type="checkbox" id="filter-show-inactive"> Mostrar inativos
+        <input type="checkbox" id="filter-show-inactive" ${savedShowInactive ? 'checked' : ''}> Mostrar inativos
       </label>
     </div>
   `;
@@ -80,7 +116,7 @@ export async function createFilterPanel({ onChange }) {
         const texto = panel.querySelector('#filter-texto').value.trim();
         const showInactive = panel.querySelector('#filter-show-inactive').checked;
 
-        return {
+        const filters = {
             grauMin,
             grauMax,
             tipo: tipo || null,
@@ -88,6 +124,9 @@ export async function createFilterPanel({ onChange }) {
             texto,
             ativo: showInactive ? null : true
         };
+
+        saveFilters(filters);
+        return filters;
     }
 
     // Attach change listeners

@@ -61,7 +61,7 @@ export async function renderEventDetail({ id }) {
 
       <div class="event-detail__actions">
         <a href="#/eventos" class="btn btn--secondary">← Voltar</a>
-        <a href="#/eventos/${evento.id}/editar" class="btn btn--primary">✏️ Editar</a>
+        <a href="#/eventos/${evento.id}/editar" class="btn btn--primary${!evento.ativo ? ' btn--disabled' : ''}" ${!evento.ativo ? 'aria-disabled="true"' : ''} id="btn-edit">✏️ Editar</a>
         <button class="btn btn--secondary" id="btn-toggle-ativo">
           ${evento.ativo ? '🚫 Inativar' : '✅ Ativar'}
         </button>
@@ -70,12 +70,20 @@ export async function renderEventDetail({ id }) {
     </div>
   `;
 
+    // Prevent edit when inactive
+    const editBtn = document.getElementById('btn-edit');
+    if (!evento.ativo) {
+        editBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+    }
+
     // Toggle ativo
     document.getElementById('btn-toggle-ativo').addEventListener('click', async () => {
         const newStatus = !evento.ativo;
         await EventStore.setAtivo(evento.id, newStatus);
         showToast(newStatus ? 'Evento ativado' : 'Evento inativado', 'success');
-        navigate(`#/eventos/${evento.id}`);
+        navigate(`#/eventos/${evento.id}`, { force: true });
     });
 
     // Delete

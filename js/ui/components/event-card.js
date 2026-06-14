@@ -34,7 +34,7 @@ export function createEventCard(evento, { onRefresh } = {}) {
         <button class="btn btn--ghost btn--sm" data-action="toggle" title="${evento.ativo ? 'Inativar' : 'Ativar'}">
           ${evento.ativo ? '🚫' : '✅'}
         </button>
-        <button class="btn btn--ghost btn--sm" data-action="edit" title="Editar">✏️</button>
+        <button class="btn btn--ghost btn--sm${!evento.ativo ? ' btn--disabled' : ''}" data-action="edit" title="Editar" ${!evento.ativo ? 'disabled' : ''}>✏️</button>
         <button class="btn btn--ghost btn--sm" data-action="delete" title="Excluir">🗑️</button>
       </div>
     </div>

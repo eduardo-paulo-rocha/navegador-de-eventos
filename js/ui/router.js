@@ -15,9 +15,14 @@ export function route(path, handler) {
 /**
  * Navigate to a hash route programmatically.
  * @param {string} hash - e.g., '#/eventos' or '#/eventos/5'
+ * @param {{ force?: boolean }} options - force: re-render even if hash unchanged
  */
-export function navigate(hash) {
-    window.location.hash = hash;
+export function navigate(hash, { force = false } = {}) {
+    if (force && window.location.hash === hash) {
+        handleRoute();
+    } else {
+        window.location.hash = hash;
+    }
 }
 
 /**
