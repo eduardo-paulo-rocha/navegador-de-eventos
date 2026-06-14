@@ -242,7 +242,7 @@
     background-color: var(--color-bg-secondary);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
-    margin-bottom: var(--space-6);
+    margin-top: var(--space-2);
 }
 
 .filter-group {
@@ -423,8 +423,8 @@
 
 /* ---- List ---- */
 .event-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
 }
 
@@ -443,6 +443,166 @@
 .event-list__count {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
+}
+
+/* ---- Event Group (by Grau) ---- */
+.event-group {
+    grid-column: 1 / -1;
+}
+
+.event-group__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-bg-secondary);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: var(--space-2);
+    transition: background-color var(--transition-fast);
+}
+
+.event-group__header:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.event-group__toggle {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    transition: transform var(--transition-fast);
+}
+
+.event-group--collapsed .event-group__toggle {
+    transform: rotate(-90deg);
+}
+
+.event-group__title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-accent);
+}
+
+.event-group__count {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-left: auto;
+}
+
+.event-group__items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+}
+
+.event-group--collapsed .event-group__items {
+    display: none;
+}
+
+/* ---- Filter Panel Collapsible ---- */
+.filter-panel-wrapper {
+    margin-bottom: var(--space-6);
+}
+
+.filter-panel-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-bg-secondary);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    user-select: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    width: 100%;
+    transition: background-color var(--transition-fast);
+}
+
+.filter-panel-toggle:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.filter-panel-toggle__icon {
+    transition: transform var(--transition-fast);
+}
+
+.filter-panel-wrapper--collapsed .filter-panel-toggle__icon {
+    transform: rotate(-90deg);
+}
+
+.filter-panel-wrapper--collapsed .filter-panel {
+    display: none;
+}
+
+/* ---- Sort Controls ---- */
+.sort-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.sort-controls__label {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sort-controls__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    background-color: var(--color-bg-tertiary);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.sort-controls__btn:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* ---- Theme Toggle ---- */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    background: none;
+    border: var(--border-width) solid var(--color-border);
+    transition: all var(--transition-fast);
+    font-size: var(--text-lg);
+}
+
+.theme-toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-muted);
+}
+
+@media (max-width: 768px) {
+    .event-list {
+        grid-template-columns: 1fr;
+    }
+
+    .event-group__items {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ---- Detail View ---- */

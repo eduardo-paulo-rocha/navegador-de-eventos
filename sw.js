@@ -1,5 +1,5 @@
 // sw.js — Service Worker with precache strategy
-const CACHE_NAME = 'nde-v2';
+const CACHE_NAME = 'nde-v3';
 
 const PRECACHE_URLS = [
     './',
